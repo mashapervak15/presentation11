@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse Mentoring: Нова формула лідерства</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--ink:#16112e;--mag:#ff3d81;--sun:#ffc233;--cy:#22d3ee;--vio:#7c5cff;--paper:#fff7ec;--lime:#9dff6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:#fff;font-family:Manrope,system-ui,sans-serif}
+h1,h2,.big,.num{font-family:Unbounded,Manrope,sans-serif}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:5vh 7vw;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .7s ease,transform .7s ease,visibility .7s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transform:none;z-index:2}
+.bg1{background:linear-gradient(135deg,#2a1065,#ff3d81 120%)}
+.bg2{background:linear-gradient(135deg,#0f2d6b,#22d3ee 130%)}
+.bg3{background:linear-gradient(135deg,#3b1170,#7c5cff 60%,#22d3ee 130%)}
+.bg4{background:linear-gradient(135deg,#7a1230,#ff7a3d 120%)}
+.bg5{background:linear-gradient(135deg,#43124a,#ff3d81 70%,#ffc233 130%)}
+.bg6{background:linear-gradient(135deg,#2b2113,#b8892e 120%)}
+.bg7{background:linear-gradient(135deg,#0b3b4a,#7c5cff 120%)}
+.bg8{background:linear-gradient(135deg,#0d3d2f,#22d3ee 130%)}
+.bg9{background:linear-gradient(135deg,#0a2a63,#7c5cff 90%,#ff3d81 140%)}
+.bg10{background:linear-gradient(135deg,#1c1048,#ffc233 160%)}
+.bg11{background:linear-gradient(135deg,#1b1240,#ff3d81 130%)}
+.bg12{background:radial-gradient(circle at 30% 20%,#7c5cff,#16112e 70%)}
+/* photo slots: put files in img/ — if missing, the gradient stays */
+.photo{position:absolute;background-size:cover;background-position:center;opacity:0;transition:opacity 1s}
+.photo.ok{opacity:1}
+.cover{inset:0;z-index:0}.cover.ok{opacity:.35}
+.cover+*{position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 9s ease-in-out infinite alternate;z-index:0}
+@keyframes float{to{transform:translate(40px,-30px) scale(1.15)}}
+.slide>*:not(.blob):not(.photo){position:relative;z-index:1}
+h1{font-size:clamp(34px,6.2vw,92px);font-weight:900;line-height:1.02;letter-spacing:-.02em;max-width:14em}
+h2{font-size:clamp(24px,3.6vw,52px);font-weight:700;line-height:1.1;margin-bottom:3vh;max-width:20em}
+.sub{font-size:clamp(16px,2vw,28px);font-weight:600;max-width:30em;margin-top:3vh;opacity:.92}
+p,li{font-size:clamp(14px,1.55vw,23px);line-height:1.45}
+.tag{display:inline-flex;align-items:center;gap:.6em;font-weight:800;font-size:clamp(13px,1.3vw,20px);background:#ffffff22;border:1px solid #ffffff44;border-radius:99px;padding:.4em 1em;margin-bottom:2.5vh;width:fit-content}
+.grid{display:grid;gap:2vw}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#ffffff1c;border:1px solid #ffffff3a;backdrop-filter:blur(8px);border-radius:26px;padding:2.4vh 1.8vw}
+.card h3{font-size:clamp(17px,1.9vw,28px);margin-bottom:1vh;font-weight:800}
+.big{font-size:clamp(54px,11vw,170px);font-weight:900;line-height:.95;background:linear-gradient(90deg,var(--sun),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font-size:clamp(36px,6vw,90px);font-weight:900;color:var(--sun);line-height:1}
+.logo{display:inline-grid;place-items:center;min-width:3.2em;height:3.2em;padding:0 .9em;border-radius:18px;background:#fff;color:var(--ink);font-family:Unbounded;font-weight:900;font-size:clamp(14px,1.6vw,24px);box-shadow:0 8px 30px #0006}
+.ico{font-size:clamp(36px,4.6vw,70px);display:block;margin-bottom:1vh}
+.row{display:flex;gap:2vw;align-items:center}
+.src{position:absolute!important;left:7vw;bottom:2.2vh;font-size:12px;opacity:.6}
+.pic{border-radius:26px;min-height:30vh;background:#ffffff18 center/cover;border:2px dashed #ffffff55;display:grid;place-items:center;text-align:center;font-size:13px;opacity:.9;position:relative;overflow:hidden}
+.pic.ok{border-style:solid}.pic.ok span{display:none}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;position:relative;margin-top:2vh}
+.tl:before{content:"";position:absolute;left:4%;right:4%;top:34px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--mag),var(--sun),var(--cy),var(--lime))}
+.st{text-align:center}
+.dot{width:70px;height:70px;border-radius:50%;margin:0 auto 2vh;display:grid;place-items:center;background:var(--ink);border:5px solid var(--sun);font-family:Unbounded;font-weight:900;font-size:26px;position:relative}
+.good{background:#9dff6b26;border-color:#9dff6b88}.bad{background:#ff3d8130;border-color:#ff3d8199}
+li{list-style:none;padding:.55em 0 .55em 2em;position:relative;border-bottom:1px solid #ffffff22}
+.good li:before{content:"✔";color:var(--lime)}.bad li:before{content:"✖";color:var(--mag)}
+li:before{position:absolute;left:0;font-weight:900}
+.arrow{font-size:clamp(50px,7vw,110px);line-height:1;font-weight:900}
+.up{color:var(--lime);animation:bob 1.6s ease-in-out infinite alternate}.down{color:var(--sun)}
+@keyframes bob{to{transform:translateY(-14px)}}
+blockquote{font-family:Unbounded;font-weight:700;font-size:clamp(22px,3.5vw,54px);line-height:1.18;max-width:17em}
+/* reveal */
+.r{opacity:0}
+.slide.on .r{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.22s + .25s)}
+.slide.on .r.pop{animation-name:pop}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}60%{transform:scale(1.08)}to{opacity:1;transform:none}}
+/* ui */
+#bar{position:fixed;left:0;top:0;height:6px;background:linear-gradient(90deg,var(--mag),var(--sun),var(--cy));z-index:10;transition:width .5s}
+.nav{position:fixed;bottom:2vh;right:2vw;z-index:10;display:flex;gap:10px;align-items:center;font-size:13px}
+.nav button{width:46px;height:46px;border-radius:50%;border:0;background:#ffffff30;color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+.nav button:hover,.nav button:focus-visible{background:var(--sun);color:var(--ink);outline:none}
+@media(max-width:800px){.g2,.g3,.g4,.tl{grid-template-columns:1fr}.tl:before{display:none}.slide{overflow-y:auto;justify-content:flex-start;padding-top:7vh}p,li{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="deck">
+
+<!-- 1 -->
+<section class="slide bg1 on">
+ <div class="photo cover" data-photo="img/01-team.jpg"></div>
+ <div class="blob" style="width:40vw;height:40vw;background:var(--sun);right:-10vw;top:-10vw"></div>
+ <div class="blob" style="width:30vw;height:30vw;background:var(--cy);left:-8vw;bottom:-10vw"></div>
+ <span class="tag r" style="--i:0">🔄 Лідерство · Психологія · Управління змінами</span>
+ <h1 class="r" style="--i:1">Reverse Mentoring: Нова формула лідерства</h1>
+ <p class="sub r" style="--i:2">Як молоді фахівці навчають керівників у провідних компаніях світу</p>
+ <div class="row r" style="--i:3;margin-top:5vh"><span class="logo">GE</span><span class="logo">EL</span><span class="logo">BURBERRY</span><span class="logo">PwC</span><span class="logo">AXA</span><span class="logo">BNY</span><span class="logo">IBM</span><span class="logo">MS</span></div>
+ <p class="r" style="--i:4;margin-top:3vh;opacity:.85">Підготувала: Первак Марія · ЛНУ імені Івана Франка</p>
+</section>
+
+<!-- 2 -->
+<section class="slide bg2">
+ <span class="tag r" style="--i:0">Що це таке?</span>
+ <h2 class="r" style="--i:1">Що таке Reverse Mentoring?</h2>
+ <div class="grid g2">
+  <div class="card r" style="--i:2"><span class="arrow down">↓</span><h3>Класичне менторство (згори вниз)</h3>
+   <p>Досвідчений керівник передає молодшому колезі знання про кар'єру, компанію та галузь.</p>
+   <p style="margin-top:1vh"><b>Результат:</b> збереження досвіду й традицій.</p></div>
+  <div class="card r" style="--i:3;border-color:var(--lime)"><span class="arrow up">↑</span><h3>Зворотне менторство (знизу вгору)</h3>
+   <p>Молодий спеціаліст навчає керівника технологіям, соцмережам, ШІ та поглядам нового покоління.</p>
+   <p style="margin-top:1vh"><b>Результат:</b> оновлення мислення топ-менеджменту.</p></div>
+ </div>
+ <div class="pic r" style="--i:4;margin-top:3vh;min-height:20vh" data-photo="img/02-generations.jpg"><span>📷 Фото: різні покоління за одним ноутбуком → img/02-generations.jpg</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide bg3">
+ <span class="tag r" style="--i:0">Контекст</span>
+ <h2 class="r" style="--i:1">Навіщо це бізнесу сьогодні?</h2>
+ <div class="grid g3">
+  <div class="card r" style="--i:2"><span class="ico">🤖</span><h3>Стрімкий розвиток ШІ й технологій</h3><p>Інструменти змінюються швидше, ніж встигають оновлюватися навички керівників. Молодші команди користуються ними щодня.</p></div>
+  <div class="card r" style="--i:3"><span class="ico">📱</span><h3>Зміна поведінки споживачів (Gen Z)</h3><p>Покупці нового покоління живуть у соцмережах і відео. Зрозуміти їх можна лише зсередини.</p></div>
+  <div class="card r" style="--i:4"><span class="ico">🤝</span><h3>Менша дистанція між поколіннями</h3><p>У командах працюють до п'яти поколінь одночасно. Діалог знизу вгору знижує бар'єри та непорозуміння.</p></div>
+ </div>
+ <div class="pic r" style="--i:5;margin-top:3vh;min-height:16vh" data-photo="img/03-office.jpg"><span>📷 Фото: мультиґенераційна команда → img/03-office.jpg</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide bg4">
+ <span class="tag r" style="--i:0"><span class="logo" style="font-size:14px;height:2.4em">GE</span> Кейс №1 · General Electric</span>
+ <h2 class="r" style="--i:1">1999: CEO вчиться в інтерн-покоління</h2>
+ <div class="grid g2" style="align-items:center">
+  <div>
+   <div class="row r pop" style="--i:2"><span class="big">1999</span></div>
+   <div class="row r pop" style="--i:3"><span class="big">500</span><p style="max-width:12em">топменеджерів мали знайти молодих наставників</p></div>
+  </div>
+  <div class="card r" style="--i:4">
+   <p>Джек Велч, тодішній CEO General Electric, зобов'язав близько 500 топменеджерів — включно із собою — знайти молодих наставників, які добре розуміли інтернет.</p>
+   <p style="margin-top:1.4vh"><b>Мета:</b> швидко опанувати інтернет та електронну комерцію, поки вони змінювали ринки.</p>
+   <div class="pic" style="min-height:14vh;margin-top:2vh" data-photo="img/04-ge.jpg"><span>📷 img/04-ge.jpg</span></div>
+  </div>
+ </div>
+ <p class="src">Джерело: публічні матеріали про GE, Harvard Business Review, ділова преса</p>
+</section>
+
+<!-- 5 -->
+<section class="slide bg5">
+ <span class="tag r" style="--i:0"><span class="logo" style="font-size:14px;height:2.4em">EL</span> Кейс №2 · Estée Lauder</span>
+ <h2 class="r" style="--i:1">Пари «Gen Z / міленіал — старший керівник»</h2>
+ <div class="grid g3" style="align-items:stretch">
+  <div class="card r" style="--i:2"><span class="ico">👥</span><h3>Формат</h3><p>Співробітники Gen Z і міленіали ставали наставниками для старших керівників компанії.</p></div>
+  <div class="card r" style="--i:3"><span class="ico">📸</span><h3>Теми</h3><p>Соцмережі, інфлюенсери, відеоконтент і звички молодих покупців.</p></div>
+  <div class="card r" style="--i:4"><span class="ico">💄</span><h3>Навіщо</h3><p>Зрозуміти, як молоді клієнти обирають б'юті-продукти, і швидше адаптувати маркетинг.</p></div>
+ </div>
+ <div class="pic r" style="--i:5;margin-top:3vh;min-height:18vh" data-photo="img/05-estee.jpg"><span>📷 Фото: пара наставник + керівник → img/05-estee.jpg</span></div>
+ <p class="src">Джерело: публічні матеріали Estée Lauder Companies, ділова преса</p>
+</section>
+
+<!-- 6 -->
+<section class="slide bg6">
+ <span class="tag r" style="--i:0"><span class="logo" style="font-size:12px;height:2.4em">BURBERRY</span> Кейс №3 · Burberry</span>
+ <h2 class="r" style="--i:1">Цифрова культура від молодших до старших</h2>
+ <div class="grid g2" style="align-items:center">
+  <div class="card r" style="--i:2">
+   <p>Під керівництвом Анджели Арендтс молодші фахівці навчали старших менеджерів цифровій культурі: соцмережам, діджитал-комунікаціям і новим каналам продажу.</p>
+   <p style="margin-top:1.4vh"><b>Результат:</b> бренд став одним із перших у люкс-сегменті, хто запустив онлайн-трансляції показів.</p>
+  </div>
+  <div class="r pop" style="--i:3;text-align:center"><span class="ico" style="font-size:clamp(70px,10vw,150px)">🎥</span><p><b>Онлайн-трансляції показів мод</b></p></div>
+ </div>
+ <div class="pic r" style="--i:4;margin-top:3vh;min-height:16vh" data-photo="img/06-burberry.jpg"><span>📷 Фото: digital-команда → img/06-burberry.jpg</span></div>
+ <p class="src">Джерело: інтерв'ю Анджели Арендтс, публічні матеріали Burberry</p>
+</section>
+
+<!-- 7 -->
+<section class="slide bg7">
+ <span class="tag r" style="--i:0">Кейс №4 · PwC та AXA</span>
+ <h2 class="r" style="--i:1">Digital-фахівці поруч з партнерами й правлінням</h2>
+ <div class="grid g2">
+  <div class="card r" style="--i:2"><span class="logo">PwC</span><h3 style="margin-top:1.4vh">PwC — консалтинговий гігант</h3><p>Молоді digital-фахівці працювали в парах із партнерами фірми та допомагали їм розуміти ШІ й аналітику даних.</p></div>
+  <div class="card r" style="--i:3"><span class="logo">AXA</span><h3 style="margin-top:1.4vh">AXA — страхова група</h3><p>Молоді фахівці наставляли членів правління щодо цифрових технологій і нових бізнес-моделей.</p></div>
+ </div>
+ <div class="row r pop" style="--i:4;margin-top:3vh;justify-content:center"><span class="num">ШІ</span><span class="num" style="color:var(--cy)">дані</span><span class="num" style="color:var(--mag)">моделі</span></div>
+ <p class="src">Джерело: публічні матеріали PwC та AXA, ділова преса</p>
+</section>
+
+<!-- 8 -->
+<section class="slide bg8">
+ <span class="tag r" style="--i:0">Кейс №5 · Pershing (BNY Mellon) та IBM</span>
+ <h2 class="r" style="--i:1">Утримання талантів і краща інклюзивність</h2>
+ <div class="grid g2" style="align-items:center">
+  <div class="card r pop" style="--i:2;text-align:center"><span class="logo">Pershing</span><div class="big" data-count="96" data-suffix="%" style="margin-top:1vh">96%</div><p>утримання молодих талантів у програмі зворотного менторства</p></div>
+  <div class="card r" style="--i:3"><span class="logo">IBM</span><h3 style="margin-top:1.4vh">Інклюзивність у командах</h3><p>Програма допомогла керівникам краще зрозуміти бар'єри, з якими стикаються колеги, і вдосконалити культуру інклюзії.</p></div>
+ </div>
+ <p class="src">Джерело: публічні матеріали Pershing / BNY Mellon та IBM</p>
+</section>
+
+<!-- 9 -->
+<section class="slide bg9">
+ <span class="tag r" style="--i:0"><span class="logo" style="font-size:14px;height:2.4em">MS</span> Кейс №6 · Microsoft</span>
+ <h2 class="r" style="--i:1">Від «знати все» до «вчитися всього»</h2>
+ <div class="row" style="justify-content:center;margin:2vh 0">
+  <div class="card r" style="--i:2;text-align:center;opacity:.7"><h3>know-it-all</h3><p>культура «я вже знаю»</p></div>
+  <span class="arrow r pop up" style="--i:3;animation-name:pop">→</span>
+  <div class="card r" style="--i:4;text-align:center;border-color:var(--lime)"><h3 style="color:var(--lime)">learn-it-all</h3><p>культура постійного навчання</p></div>
+ </div>
+ <p class="r" style="--i:5;max-width:36em">Культурну трансформацію за часів CEO Сатьї Наделли будували на готовності вчитися в усіх, незалежно від посади та віку. Зворотне менторство стало її частиною.</p>
+ <p class="src">Джерело: Сатья Наделла, «Hit Refresh»; публічні матеріали Microsoft</p>
+</section>
+
+<!-- 10 -->
+<section class="slide bg10">
+ <span class="tag r" style="--i:0;color:var(--ink);background:#fff8;border-color:#fffa">Практика</span>
+ <h2 class="r" style="--i:1;color:var(--ink)">Як запустити Reverse Mentoring: 4 кроки</h2>
+ <div class="tl" style="color:var(--ink)">
+  <div class="st r" style="--i:2"><div class="dot" style="color:#fff">1</div><h3>Чітка бізнес-мета</h3><p>Наприклад, ШІ або соцмережі.</p></div>
+  <div class="st r" style="--i:3"><div class="dot" style="color:#fff">2</div><h3>Підбір пар</h3><p>Молодий фахівець + керівник з різних підрозділів.</p></div>
+  <div class="st r" style="--i:4"><div class="dot" style="color:#fff">3</div><h3>Графік на 3–6 місяців</h3><p>Регулярні зустрічі з конкретними темами.</p></div>
+  <div class="st r" style="--i:5"><div class="dot" style="color:#fff">4</div><h3>Оцінка результату</h3><p>Що змінилося в рішеннях та навичках.</p></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="slide bg11">
+ <span class="tag r" style="--i:0">Підсумки практики</span>
+ <h2 class="r" style="--i:1">Правила ефективних зустрічей і типові помилки</h2>
+ <div class="grid g2">
+  <div class="card good r" style="--i:2"><h3>✅ Що працює</h3><ul><li>Рівність у розмові</li><li>Конкретні задачі та теми</li><li>Особистий приклад керівництва</li><li>Регулярність і відкритий зворотний зв'язок</li></ul></div>
+  <div class="card bad r" style="--i:3"><h3>⛔ Чого уникати</h3><ul><li>Ієрархічний тиск</li><li>Розмови ні про що</li><li>Формальність «для звіту»</li><li>Оцінювання наставника керівником</li></ul></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="slide bg12">
+ <div class="photo cover" data-photo="img/12-final.jpg"></div>
+ <div class="blob" style="width:35vw;height:35vw;background:var(--mag);right:-8vw;bottom:-10vw"></div>
+ <span class="tag r" style="--i:0">Головний інсайт</span>
+ <blockquote class="r" style="--i:1">«Зворотне менторство працює лише тоді, коли керівники першими сідають за стіл у ролі учнів»</blockquote>
+ <p class="sub r" style="--i:2">Висновок на основі досвіду GE, Estée Lauder, Burberry, PwC, AXA, Pershing, IBM та Microsoft</p>
+ <div class="row r pop" style="--i:3;margin-top:5vh"><span class="big" style="font-size:clamp(40px,7vw,110px)">Q&amp;A</span><p>Дякую за увагу! Запитання?</p></div>
+</section>
+
+</div>
+<div class="nav"><button id="prev" aria-label="Назад">←</button><span id="cnt">1 / 12</span><button id="next" aria-label="Далі">→</button></div>
+
+<script>
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+// order of reveal inside each slide already set via --i
+document.querySelectorAll('[data-photo]').forEach(el=>{
+  const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${el.dataset.photo})`;el.classList.add('ok')};im.src=el.dataset.photo;
+});
+function count(el){
+  const to=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/1500,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(t0);
+}
+function go(n){
+  n=Math.max(0,Math.min(S.length-1,n));
+  S[cur].classList.remove('on');cur=n;
+  // restart animations
+  S[cur].classList.remove('on');void S[cur].offsetWidth;S[cur].classList.add('on');
+  document.getElementById('bar').style.width=((cur+1)/S.length*100)+'%';
+  document.getElementById('cnt').textContent=(cur+1)+' / '+S.length;
+  S[cur].querySelectorAll('[data-count]').forEach(el=>{el.textContent='0'+(el.dataset.suffix||'');setTimeout(()=>count(el),700)});
+  history.replaceState(null,'','#'+(cur+1));
+}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);
+  if(e.key==='f')document.documentElement.requestFullscreen?.();
+});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(cur+(d<0?1:-1));x0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
